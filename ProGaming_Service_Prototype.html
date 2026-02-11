@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProGaming Service - Prototype</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:linear-gradient(135deg,#020617,#0f172a,#020617);
+    color:white;
+}
+
+header{
+    background:#020617;
+    padding:18px;
+    text-align:center;
+    font-size:24px;
+    box-shadow:0 0 15px #9333ea;
+}
+
+nav{
+    background:#020617;
+    padding:12px;
+    text-align:center;
+    border-bottom:2px solid #9333ea;
+}
+
+nav a{
+    color:#cbd5f5;
+    margin:12px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+section{padding:50px 20px;}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.hero{text-align:center;}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    margin:18px 0;
+    border-radius:15px;
+    border:1px solid #9333ea;
+    box-shadow:0 0 15px rgba(147,51,234,0.4);
+}
+
+.price{
+    font-size:24px;
+    color:#22c55e;
+    font-weight:bold;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#9333ea,#22d3ee);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    background:#020617;
+    color:white;
+    border:1px solid #22d3ee;
+}
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:18px;
+    border-top:2px solid #9333ea;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 ProGaming Service (Prototype)</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#layanan">Layanan</a>
+<a href="#harga">Harga</a>
+<a href="#order">Order</a>
+</nav>
+
+<section class="hero" id="home">
+<div class="container">
+<h1>Jasa Gaming Online Profesional</h1>
+<p>Rank Push • Coaching • Mabar • Strategi Pro Player</p>
+</div>
+</section>
+
+<section id="layanan">
+<div class="container">
+<h2>🔥 Layanan Kami</h2>
+
+<div class="card">
+<h3>Rank Push</h3>
+<p>Membantu menaikkan rank dengan cepat & aman.</p>
+</div>
+
+<div class="card">
+<h3>Coaching Game</h3>
+<p>Belajar strategi langsung dari player berpengalaman.</p>
+</div>
+
+<div class="card">
+<h3>Jasa Mabar</h3>
+<p>Main bareng player pro untuk meningkatkan win rate.</p>
+</div>
+
+</div>
+</section>
+
+<section id="harga">
+<div class="container">
+<h2>💰 Paket Harga</h2>
+
+<div class="card">
+<h3>Paket Bronze</h3>
+<p class="price">Rp20.000</p>
+</div>
+
+<div class="card">
+<h3>Paket Silver</h3>
+<p class="price">Rp50.000</p>
+</div>
+
+<div class="card">
+<h3>Paket Gold</h3>
+<p class="price">Rp100.000</p>
+</div>
+
+</div>
+</section>
+
+<section id="order">
+<div class="container">
+<h2>📞 Form Order</h2>
+
+<input type="text" id="nama" placeholder="Nama kamu">
+<input type="text" id="game" placeholder="Nama Game">
+
+<select id="paket">
+<option value="">-- Pilih Paket --</option>
+<option>Paket Bronze</option>
+<option>Paket Silver</option>
+<option>Paket Gold</option>
+</select>
+
+<button onclick="kirimWA()">Order via WhatsApp</button>
+
+</div>
+</section>
+
+<footer>
+© 2026 ProGaming Service - Prototype Website
+</footer>
+
+<script>
+function kirimWA(){
+    let nama=document.getElementById("nama").value.trim();
+    let game=document.getElementById("game").value.trim();
+    let paket=document.getElementById("paket").value;
+
+    if(nama=="" || game=="" || paket==""){
+        alert("⚠️ Harap isi semua data dulu ya!");
+        return;
+    }
+
+    let pesan="Halo admin, saya "+nama+
+    " ingin order "+paket+
+    " untuk game "+game;
+
+    let nomor="6281234567890";
+
+    window.location.href=
+    "https://wa.me/"+nomor+
+    "?text="+encodeURIComponent(pesan);
+}
+</script>
+
+</body>
+</html>
